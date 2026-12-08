@@ -1,0 +1,17 @@
+
+class Solution(object):
+    def arrangeCoins(self, n):
+        low = 0
+        high = n
+
+        while low <= high:
+            mid = (low + high) // 2
+
+            coins = mid * (mid + 1) // 2
+
+            if coins <= n:
+                low = mid + 1
+            else:
+                high = mid - 1
+
+        return high
